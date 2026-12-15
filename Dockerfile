@@ -7,7 +7,7 @@ COPY src/ src/
 RUN mvn -B -q package -DskipTests && cp target/booking-demo.jar /app.jar
 
 # --- Runtime ---
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 # Sulle piattaforme PaaS il container è sempre dietro il loro proxy HTTPS (profilo prod: X-Forwarded-For).
 # Memoria contenuta per il piano gratuito di Render (512 MB).
