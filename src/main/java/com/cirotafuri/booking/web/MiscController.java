@@ -5,6 +5,7 @@ import com.cirotafuri.booking.service.*;
 import com.cirotafuri.booking.web.Dtos.*;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -14,7 +15,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 public class MiscController {
@@ -68,14 +68,17 @@ public class MiscController {
         seeder.reset();
     }
 
-    /** Usato da Render e dalla pagina di attesa sul sito del portfolio. */
-    @GetMapping("/health")
-    public ResponseEntity<Map<String, String>> health() {
+    /**
+     * Usato da Render e dalla pagina di attesa sul sito del portfolio, che si aspetta
+     * il testo semplice "Healthy" (stesso formato dell'health check di ASP.NET Core).
+     */
+    @GetMapping(value = "/health", produces = MediaType.TEXT_PLAIN_VALUE)
+    public ResponseEntity<String> health() {
         try {
             jdbc.queryForObject("select 1", Integer.class);
-            return ResponseEntity.ok(Map.of("status", "Healthy"));
+            return ResponseEntity.ok("Healthy");
         } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("status", "Unhealthy"));
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body("Unhealthy");
         }
     }
 

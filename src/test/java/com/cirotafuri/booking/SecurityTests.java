@@ -82,7 +82,8 @@ class SecurityTests extends TestSupport {
     @Test
     void healthAllowsOnlyThePortfolioOrigin() throws Exception {
         mvc.perform(get("/health").header("Origin", "https://www.cirotafuri.com"))
-                .andExpect(status().isOk()).andExpect(header().string("Access-Control-Allow-Origin", "https://www.cirotafuri.com"));
+                .andExpect(status().isOk()).andExpect(content().string("Healthy"))
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://www.cirotafuri.com"));
         mvc.perform(get("/health").header("Origin", "https://evil.example")).andExpect(status().isForbidden());
         mvc.perform(get("/api/spaces").header("Origin", "https://www.cirotafuri.com"))
                 .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
