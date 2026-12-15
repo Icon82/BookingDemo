@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: booking-demo
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:booking;DB_CLOSE_DELAY=-1}
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  jackson:
+    default-property-inclusion: always
+  main:
+    banner-mode: off
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+  tomcat:
+    max-swallow-size: 64KB
+    max-http-form-post-size: 64KB
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  jwt:
+    # Chiave SOLO per sviluppo e test: fuori dai profili dev/test l'avvio fallisce se non viene sostituita (JWT_KEY).
+    key: ${JWT_KEY:dev-only-key-change-me-0123456789-abcdefghijklmnopqrstuvwxyz}
+    issuer: booking-demo
+    audience: booking-demo-web
+    lifetime: 8h
+  demo:
+    nightly-reset: true
+    loader-origins:
+      - https://www.cirotafuri.com
+      - https://cirotafuri.com
+  booking:
+    horizon-days: 30
+    max-upcoming-per-user: 5
+    cancel-notice-minutes: 120
+  rate-limit:
+    enabled: true
+    login-per-minute: 10
+    writes-per-minute: 60
+    resets-per10-minutes: 3
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+# Dietro il proxy HTTPS di Render l'IP reale del client arriva in X-Forwarded-For:
+# Tomcat lo legge solo se la richiesta proviene da un indirizzo interno (proxy della piattaforma).
+server:
+  forward-headers-strategy: native
