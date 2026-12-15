@@ -10,7 +10,7 @@ del giorno e approva le richieste, la direzione controlla l'occupazione.
 
 ## Prova la demo
 
-**👉 [Apri la demo online](https://www.cirotafuri.com/demo/)**: ospitata sul piano gratuito di Render, dopo un periodo senza visite si sospende e la prima apertura può richiedere circa un minuto.
+**👉 [Apri la demo online](https://booking-demo-i1q4.onrender.com/)**: ospitata sul piano gratuito di Render, dopo un periodo senza visite si sospende e la prima apertura può richiedere circa un minuto.
 
 Nella pagina di accesso basta un clic su uno dei tre profili. La password di tutti gli utenti demo è `Demo123!`.
 
